@@ -6,69 +6,245 @@
     <title>Portfolio | Your Name here</title>
 
     <!-- ! Apply fonts imported from Google Fonts -->
-    <!-- Insert code here -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- ! Internat styes -->
+    <!-- ! Internal styes -->
     <style>
-        /* insert styles here */
+      /* CSS variables for easy theme management */
+      :root{
+        --primary-color: #1a1a1a;
+        --secondary-color: #6c757d;
+        --accent-color: #4caf50; /* touch of green accents */
+        --light-bg-color: #f8f9fa;
+        --white: #fff; /* #fff === #ffffff */
+        --border-radius: 0.5rem; /* 8px border radius */
+        --transition-speed: 0.3s;
+        font-size: 100%; /* Default size = 16px === 1rem === 100% */
+      }
+
+      /* Base styling & Font Application */
+      /* Reset All elements on the web page */
+      *{
+        box-sizing: border-box;
+        margin: 10;
+        padding: 0;
+      }
+
+      body{
+        font-family: "Lato", sans-serif;
+        line-height: 1.6;
+        color: var(--primary-color);
+        background-color: var(--white);
+        scroll-behavior: smooth;
+      }
+
+      /* Reusable component */
+      /* Class selector */
+      .section-padding{
+        padding: 5rem 1.25rem; /* 80px 20px */
+        max-width: 75rem; /* Converts to 1200px */
+        margin: 0 auto; /* top & bottom = 0px, left and right = flushed */
+      }
+
+      /* Tag selector, targetting h2 */
+      h2{
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 3.75rem;
+        color: var(--primary-color);
+      }
+
+      /* Navigation */
+      nav{
+        display: flex;
+        justify-content: center;    /* horizontal alignment */
+        align-items: center;        /* vertical alignment */
+        padding: 0.9375rem 1.25rem; /* Top, Bottom = 15px, Left, Right = 20px */
+        background-color: var(--white);
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      /* Descendent Selector */
+      nav a{
+        margin: 0 0.9375rem;
+        text-decoration: none;
+        color: var(--primary-color);
+        font-weight: 600;
+        transition: color var(--transition-speed);
+      }
+
+      nav a:hover{
+        color: var(--accent-color);
+      }
+
+      /* 1. Landing Section */
+      /* ID selector */
+      #landing {
+        min-height: 80dvh;                          /* When viewing landing section, take up 80% of the screen estate dynimically */
+        display: flex;
+        justify-content: center;                    /* Align content center horizontally */
+        align-items: center;                        /* Align content center vertically*/
+        text-align: center;                         /* Align all text center */
+        background-color: var(--light-bg-color);    
+        border-radius: 0 0 2rem 2rem;               /* tl, tr, bl, br */
+      }
+
+      .landing-content{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        padding: 1.25rem;
+      }
+
+      .profile-pic-large{
+        width: 9.375rem;
+        height: 9.375rem;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 0.25rem solid var(--primary-color);
+        margin-bottom: 0.625rem;
+      }
+
+      .landing-content h1{
+        font-size: 3.75rem;
+        font-weight: 700;
+      }
+
+      .landing-content p{
+        font-size: 1.2rem;
+        color: var(--secondary-color);
+        margin-bottom: 1.25rem;
+      }
+
+      .cta-group a{
+        display: inline-block;
+        padding: 0.625rem 1.5625rem;
+        margin: 0 0.625rem;
+        text-decoration: none;
+        border-radius: var(--border-radius);
+        font-weight: 600;
+        transition: all var(--transition-speed);
+        border: 0.125rem solid var(--primary-color);
+      }
+
+      .primary-cta{
+        background-color: var(--primary-color);
+        color: var(--white);
+      }
+
+      .primary-cta:hover{
+        background-color: var(--accent-color);
+        border-color: var(--accent-color);
+        box-shadow: 0 0.25rem 0.5rem rgb(0, 0, 0, 0.2);
+      }
+
+      .secondary-cta{
+        background-color: var(--white);
+        color: var(--primary-color);
+      }
+
+      .secondary-cta:hover{
+        background-color: var(--primary-color);
+        color: var(--white);
+      }
+
     </style>
   </head>
 
   <body>
     <!-- ! Start of nav (Main Navigation) -->
     <nav>
-        <a href="#landing">Home</a>
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#contacts">Contact</a>
+      <a href="#landing">Home</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contacts">Contact</a>
     </nav>
     <!-- ! End of nav (Main Navigation) -->
 
     <!-- ! Start of Landing section -->
-    <section>
-        <div>
-            <!-- Create a placeholder for profile image -->
-            <img 
-                src="https://placehold.co/200x200/000000/FFFFFF?text=ML" 
-                alt="Profile Picture Placeholder"
-            >
-            <!-- Name and Designation -->
-            <p>
-                Hello, I&apos;m
-            </p>
-            <h1>
-                Martin Leong
-            </h1>
-            <p>
-                Jr Fullstack Developer | Mid-career Professional
-            </p>
-            <div>
-                <a href="#contact">Contact Me</a>
-                <a href="#">Download CV</a>
-            </div>
+    <section id="landing" class="section-padding">
+      <div class="landing-content">
+        <!-- Create a placeholder for profile image -->
+        <img
+          src="https://placehold.co/200x200/000000/FFFFFF?text=ML"
+          alt="Profile Picture Placeholder"
+          class="profile-pic-large"
+        />
+        <!-- Name and Designation -->
+        <p>Hello, I&apos;m</p>
+        <h1>Martin Leong</h1>
+        <p>Jr Fullstack Developer | Mid-career Professional</p>
+        <div class="cta-group">
+          <a class="primary-cta" href="#contact">Contact Me</a>
+          <a class="secondary-cta" href="#">Download CV</a>
         </div>
+      </div>
     </section>
     <!-- ! End of Landing section -->
 
     <!-- ! Start of About Me section -->
-        <!-- Insert HTML syntax here -->
+    <section class="section-padding">
+      <!-- Top section -->
+      <h2>About Me</h2>
+
+      <!-- Bottom section -->
+      <div>
+        <div>
+          <img
+            src="https://placehold.co/600x600/CCCCCC/6c757d?text=My+Portrait"
+            alt="Placeholder image for Portrait"
+          />
+        </div>
+
+        <div>
+          <h3>"My Passion? Product Development through Clean Code..."</h3>
+          <p>
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Amet
+            excepturi aut eos aperiam quasi. Animi officiis eaque ipsum
+            excepturi saepe.
+          </p>
+        </div>
+
+        <div>
+          <div>
+            <h4>5+ Years</h4>
+            <p>Quality Assurance</p>
+          </div>
+          <div>
+            <h4>Bsc. Mechanical Engineering</h4>
+            <p>Education</p>
+          </div>
+        </div>
+
+        <p>
+          <!-- Personal quote -->
+        </p>
+      </div>
+    </section>
     <!-- ! End of About Me section -->
 
     <!-- ! Start of Experience section -->
-        <!-- Insert HTML syntax here -->
+    <!-- Insert HTML syntax here -->
     <!-- ! End of Experience section -->
 
     <!-- ! Start of Projects section -->
-        <!-- Insert HTML syntax here -->
+    <!-- Insert HTML syntax here -->
     <!-- ! End of Projects section -->
 
     <!-- ! Start of Contact section -->
-        <!-- Insert HTML syntax here -->
+    <!-- Insert HTML syntax here -->
     <!-- ! End of Contact section -->
 
     <!-- ! Start of Footer -->
-        <!-- Insert HTML syntax here -->
+    <!-- Insert HTML syntax here -->
     <!-- ! End of Footer -->
   </body>
 </html>
